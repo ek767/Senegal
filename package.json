@@ -1,0 +1,13 @@
+{
+  "name": "mixx-by-yas-senegal-xof",
+  "version": "1.0.0",
+  "description": "Portail de prêt Mixx by Yas Sénégal en XOF avec bot Telegram",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.19.2",
+    "node-telegram-bot-api": "^0.66.0"
+  }
+}
