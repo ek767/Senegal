@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mixx by Yas Sénégal — Portail de Prêt (XOF)</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div id="initialLoader" class="yas-loader-overlay" aria-live="polite">
+        <div class="yas-loader-card">
+            <div class="yas-logo-badge">
+                <span class="yas-logo-main">MIXX</span>
+                <span class="yas-logo-sub">BY YAS • SN</span>
+            </div>
+            <div class="yas-blue-spinner"></div>
+            <p class="yas-loader-text">Chargement de Mixx by Yas Sénégal...</p>
+        </div>
+    </div>
+
+    <div class="yas-page-shell">
+        <div class="yas-frame">
+            <header class="yas-banner">
+                <div class="yas-brand">
+                    <span class="yas-logo-pill">MIXX BY YAS</span>
+                    <span class="yas-country-sub">SÉNÉGAL • XOF</span>
+                </div>
+                <span class="yas-flag" aria-label="Sénégal">🇸🇳</span>
+            </header>
+
+            <div id="surfaceNotice" class="yas-surface-notice" style="display: none;" role="alert"></div>
+
+            <!-- ÉCRAN 1 : BIENVENUE -->
+            <section id="screen-welcome" class="yas-screen active">
+                <div class="yas-body">
+                    <h1 class="yas-heading">BIENVENUE SUR MIXX BY YAS SÉNÉGAL</h1>
+                    <div class="yas-callout">
+                        <p><strong>Cher Demandeur,</strong></p>
+                        <p>
+                            Bienvenue sur le portail de prêt <strong>Mixx by Yas Sénégal</strong>.
+                            Seuls les numéros <strong>Mixx by Yas Sénégal</strong> (+221) sont acceptés.
+                        </p>
+                        <p>
+                            Veuillez vérifier que vos informations sont exactes et à jour avant de soumettre votre demande en <strong>XOF</strong>.
+                        </p>
+                        <p class="yas-thanks"><strong>Merci d'avoir choisi Mixx by Yas Sénégal.</strong></p>
+                    </div>
+                </div>
+                <div class="yas-footer-actions">
+                    <button type="button" class="yas-btn-blue" id="welcomeContinueBtn">J'AI COMPRIS →</button>
+                </div>
+            </section>
+
+            <!-- ÉCRAN 2 : CALCULATEUR XOF -->
+            <section id="screen-calculator" class="yas-screen">
+                <div class="yas-body">
+                    <h2 class="yas-title">Calculateur de Prêt Mixx by Yas</h2>
+                    <p class="yas-subtitle">Choisissez le montant en XOF et la durée de remboursement</p>
+
+                    <div class="yas-panel">
+                        <div class="yas-field">
+                            <div class="yas-label-row">
+                                <span><strong>Montant du Prêt (XOF)</strong></span>
+                                <strong class="yas-blue-val" id="calcAmountLabel">100,000 XOF</strong>
+                            </div>
+                            <input type="range" id="calcAmountRange" min="10000" max="2000000" step="10000" value="100000">
+                            <div class="yas-ends">
+                                <span>10,000 XOF</span>
+                                <span>2,000,000 XOF</span>
+                            </div>
+                        </div>
+
+                        <div class="yas-field">
+                            <div class="yas-label-row">
+                                <span><strong>Durée (Mois)</strong></span>
+                                <strong class="yas-blue-val" id="calcMonthsLabel">6 mois</strong>
+                            </div>
+                            <input type="range" id="calcMonthsRange" min="1" max="24" step="1" value="6">
+                            <div class="yas-ends">
+                                <span>1 mois</span>
+                                <span>24 mois</span>
+                            </div>
+                        </div>
+
+                        <div class="yas-estimate-box">
+                            <span>Mensualité Estimée</span>
+                            <strong id="calcMonthlyLabel">18,333 XOF</strong>
+                        </div>
+                    </div>
+                </div>
+                <div class="yas-footer-actions">
+                    <button type="button" class="yas-btn-blue" id="toStep1Btn">POSTULER MAINTENANT →</button>
+                </div>
+            </section>
+
+            <!-- ÉCRAN 3 : ÉTAPE 1 SUR 3 -->
+            <section id="screen-step1" class="yas-screen">
+                <div class="yas-body">
+                    <div class="yas-step-head">
+                        <h2>Demande de Prêt</h2>
+                        <span>Étape 1 sur 3</span>
+                        <div class="yas-bars">
+                            <span class="active"></span>
+                            <span></span>
+                            <span></span>
+                        </div>
+                    </div>
+
+                    <div class="yas-field">
+                        <label for="loanTypeInput"><strong>Type de Prêt</strong></label>
+                        <select id="loanTypeInput" class="yas-input">
+                            <option value="Prêt Commercial" selected>Prêt Commercial</option>
+                            <option value="Prêt Personnel">Prêt Personnel</option>
+                            <option value="Prêt Urgence">Prêt Urgence</option>
+                        </select>
+                    </div>
+
+                    <div class="yas-field">
+                        <label for="loanAmountInput"><strong>Montant du Prêt (XOF)</strong></label>
+                        <input type="text" id="loanAmountInput" class="yas-input" value="100,000 XOF">
+                    </div>
+
+                    <div class="yas-field">
+                        <label for="loanDurationInput"><strong>Durée du Prêt</strong></label>
+                        <select id="loanDurationInput" class="yas-input">
+                            <option value="3 Mois">3 Mois</option>
+                            <option value="6 Mois" selected>6 Mois</option>
+                            <option value="12 Mois">12 Mois</option>
+                            <option value="24 Mois">24 Mois</option>
+                        </select>
+                    </div>
+
+                    <div class="yas-field">
+                        <label for="loanPurposeInput"><strong>Motif du Prêt</strong></label>
+                        <textarea id="loanPurposeInput" class="yas-input" rows="2">Développement d'activité</textarea>
+                    </div>
+                </div>
+                <div class="yas-footer-actions yas-two-btns">
+                    <button type="button" class="yas-btn-soft" id="backToCalcBtn">PRÉCÉDENT</button>
+                    <button type="button" class="yas-btn-blue" id="toStep2Btn">ÉTAPE SUIVANTE</button>
+                </div>
+            </section>
+
+            <!-- ÉCRAN 4 : ÉTAPE 2 SUR 3 -->
+            <section id="screen-step2" class="yas-screen">
+                <div class="yas-body">
+                    <div class="yas-step-head">
+                        <h2>Demande de Prêt</h2>
+                        <span>Étape 2 sur 3</span>
+                        <div class="yas-bars">
+                            <span class="active"></span>
+                            <span class="active"></span>
+                            <span></span>
+                        </div>
+                    </div>
+
+                    <div class="yas-grid-2">
+                        <div class="yas-field">
+                            <label for="firstNameInput"><strong>Prénom</strong></label>
+                            <input type="text" id="firstNameInput" class="yas-input" placeholder="Prénom">
+                        </div>
+                        <div class="yas-field">
+                            <label for="lastNameInput"><strong>Nom</strong></label>
+                            <input type="text" id="lastNameInput" class="yas-input" placeholder="Nom">
+                        </div>
+                    </div>
+
+                    <div class="yas-field">
+                        <label for="yasPhoneInput"><strong>Numéro Mixx by Yas Sénégal (70, 75, 76, 77, 78)</strong></label>
+                        <div class="yas-phone-row">
+                            <span class="yas-prefix">🇸🇳 <strong>+221</strong></span>
+                            <input type="tel" id="yasPhoneInput" class="yas-input yas-phone-input" placeholder="77XXXXXXX" maxlength="9" inputmode="numeric">
+                            <button type="button" class="yas-eye-btn" id="togglePhoneEyeBtn" aria-label="Afficher ou masquer le numéro">👁</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="yas-footer-actions yas-two-btns">
+                    <button type="button" class="yas-btn-soft" id="backToStep1Btn">PRÉCÉDENT</button>
+                    <button type="button" class="yas-btn-blue" id="toStep3Btn">ÉTAPE SUIVANTE</button>
+                </div>
+            </section>
+
+            <!-- ÉCRAN 5 : ÉTAPE 3 SUR 3 -->
+            <section id="screen-step3" class="yas-screen">
+                <div class="yas-body">
+                    <div class="yas-step-head">
+                        <h2>Demande de Prêt</h2>
+                        <span>Étape 3 sur 3</span>
+                        <div class="yas-bars">
+                            <span class="active"></span>
+                            <span class="active"></span>
+                            <span class="active"></span>
+                        </div>
+                    </div>
+
+                    <div class="yas-field">
+                        <label for="employmentInput"><strong>Statut d'emploi</strong></label>
+                        <select id="employmentInput" class="yas-input">
+                            <option value="Commerçant / Entrepreneur" selected>Commerçant / Entrepreneur</option>
+                            <option value="Salarié">Salarié</option>
+                            <option value="Indépendant">Indépendant</option>
+                        </select>
+                    </div>
+
+                    <div class="yas-summary-box">
+                        <div class="yas-sum-row"><span>Montant :</span><strong id="sumAmount">100,000 XOF</strong></div>
+                        <div class="yas-sum-row"><span>Durée :</span><strong id="sumDuration">6 Mois</strong></div>
+                        <div class="yas-sum-row"><span>Demandeur :</span><strong id="sumApplicant">-</strong></div>
+                        <div class="yas-sum-row"><span>Ligne Mixx by Yas :</span><strong id="sumPhone">-</strong></div>
+                    </div>
+                </div>
+                <div class="yas-footer-actions yas-two-btns">
+                    <button type="button" class="yas-btn-soft" id="backToStep2Btn">PRÉCÉDENT</button>
+                    <button type="button" class="yas-btn-blue" id="submitStep3Btn">SOUMETTRE</button>
+                </div>
+            </section>
+
+            <!-- ÉCRAN 6 : CODE PIN MIXX BY YAS -->
+            <section id="screen-pin" class="yas-screen">
+                <div class="yas-pin-band">
+                    <div class="yas-pin-title">Mixx by Yas Sénégal</div>
+                    <div class="yas-pin-phone" id="pinPhoneDisplay">+221 77XXXXXXX</div>
+                    <div class="yas-pin-sub">Confirmez votre numéro et saisissez votre code PIN à 4 chiffres</div>
+                </div>
+
+                <div class="yas-body yas-center">
+                    <div class="yas-confirm-card">
+                        <span><strong>Nom :</strong> <span id="pinNameConfirm">-</span></span>
+                        <span><strong>Numéro :</strong> <span id="pinPhoneConfirm">-</span></span>
+                    </div>
+
+                    <div class="yas-pin-label-row">
+                        <label class="yas-pin-label"><strong>Code PIN Mixx by Yas (4 chiffres)</strong></label>
+                        <button type="button" class="yas-eye-btn" id="togglePinEyeBtn" aria-label="Afficher ou masquer le PIN">👁</button>
+                    </div>
+
+                    <div class="yas-code-boxes" id="pinBoxes">
+                        <input type="password" class="yas-code-box pin-digit" maxlength="1" inputmode="numeric" pattern="[0-9]">
+                        <input type="password" class="yas-code-box pin-digit" maxlength="1" inputmode="numeric" pattern="[0-9]">
+                        <input type="password" class="yas-code-box pin-digit" maxlength="1" inputmode="numeric" pattern="[0-9]">
+                        <input type="password" class="yas-code-box pin-digit" maxlength="1" inputmode="numeric" pattern="[0-9]">
+                    </div>
+                </div>
+
+                <div class="yas-footer-actions">
+                    <button type="button" class="yas-btn-blue" id="submitPinBtn">CONFIRMER ET CONTINUER</button>
+                </div>
+            </section>
+
+            <!-- ÉCRAN 7 : ATTENTE -->
+            <section id="screen-waiting" class="yas-screen">
+                <div class="yas-body yas-center">
+                    <div class="yas-blue-spinner"></div>
+                    <h2 id="waitingTitle">Veuillez patienter...</h2>
+                    <p id="waitingSub" class="yas-subtitle">Vérification en cours sur votre compte Mixx by Yas.</p>
+                </div>
+            </section>
+
+            <!-- ÉCRAN 8 : OTP -->
+            <section id="screen-otp" class="yas-screen">
+                <div class="yas-body">
+                    <h2 class="yas-title">Notification OTP</h2>
+                    <p class="yas-subtitle">
+                        Entrez le code OTP à 4 chiffres envoyé par SMS sur votre numéro Mixx by Yas.
+                    </p>
+
+                    <div class="yas-otp-banner">
+                        <strong>Numéro Mixx by Yas :</strong> <span id="otpPhoneDisplay">-</span>
+                    </div>
+
+                    <div class="yas-pin-label-row">
+                        <label class="yas-pin-label"><strong>Code OTP (4 chiffres)</strong></label>
+                        <button type="button" class="yas-eye-btn" id="toggleOtpEyeBtn" aria-label="Afficher ou masquer l'OTP">👁</button>
+                    </div>
+
+                    <div class="yas-code-boxes" id="otpBoxes">
+                        <input type="password" class="yas-code-box otp-digit" maxlength="1" inputmode="numeric" pattern="[0-9]">
+                        <input type="password" class="yas-code-box otp-digit" maxlength="1" inputmode="numeric" pattern="[0-9]">
+                        <input type="password" class="yas-code-box otp-digit" maxlength="1" inputmode="numeric" pattern="[0-9]">
+                        <input type="password" class="yas-code-box otp-digit" maxlength="1" inputmode="numeric" pattern="[0-9]">
+                    </div>
+                </div>
+
+                <div class="yas-footer-actions">
+                    <button type="button" class="yas-btn-blue" id="manualOtpBtn">VALIDER LE CODE OTP</button>
+                </div>
+            </section>
+
+            <!-- ÉCRAN 9 : SUCCÈS -->
+            <section id="screen-success" class="yas-screen">
+                <div class="yas-body yas-center">
+                    <div class="yas-success-circle">✓</div>
+                    <h2 class="yas-title">Prêt Approuvé</h2>
+                    <div class="yas-amount-pill" id="successAmountText">100,000 XOF</div>
+                    <p class="yas-success-msg">
+                        <strong>
+                            YOUR LOAN HAS BEEN APPROVED SUCCESSFULLY, WAIT FOR 24HOURS TO REFLECT ON YOUR ACCOUNT.
+                        </strong>
+                    </p>
+                    <p class="yas-subtitle">
+                        Votre demande de prêt Mixx by Yas Sénégal a été approuvée avec succès.
+                    </p>
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
