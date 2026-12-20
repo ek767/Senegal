@@ -1,0 +1,507 @@
+:root {
+    --yas-yellow: #ffd400;
+    --yas-yellow-dark: #e6be00;
+    --yas-blue: #0b3b9c;
+    --yas-blue-dark: #07276b;
+    --yas-sky: #3b82f6;
+    --yas-white: #ffffff;
+    --yas-soft-yellow: #fffbeb;
+    --yas-soft-blue: #eef4ff;
+    --yas-border: #b9cffc;
+    --yas-ink: #07276b;
+    --yas-muted: #4b5d82;
+    --yas-gray-btn: #e7ecf7;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+
+html,
+body {
+    width: 100%;
+    min-height: 100dvh;
+    background: linear-gradient(180deg, var(--yas-yellow) 0%, var(--yas-yellow) 42%, var(--yas-blue-dark) 42%, var(--yas-blue-dark) 100%);
+    color: var(--yas-ink);
+}
+
+.yas-loader-overlay {
+    position: fixed;
+    inset: 0;
+    background: linear-gradient(180deg, var(--yas-yellow) 0%, var(--yas-blue-dark) 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 9999;
+    transition: opacity 0.25s ease;
+}
+
+.yas-loader-overlay.hidden {
+    opacity: 0;
+    pointer-events: none;
+}
+
+.yas-loader-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+    color: var(--yas-white);
+    text-align: center;
+    padding: 24px;
+}
+
+.yas-logo-badge {
+    background-color: var(--yas-yellow);
+    color: var(--yas-blue);
+    border: 2px solid var(--yas-blue-dark);
+    border-radius: 14px;
+    padding: 12px 22px;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.yas-logo-main {
+    font-size: 1.4rem;
+    font-weight: 900;
+    letter-spacing: 0.8px;
+}
+
+.yas-logo-sub {
+    font-size: 0.72rem;
+    font-weight: 900;
+    letter-spacing: 1.2px;
+}
+
+.yas-loader-text {
+    font-size: 0.94rem;
+    font-weight: 800;
+    color: var(--yas-white);
+}
+
+.yas-blue-spinner {
+    width: 52px;
+    height: 52px;
+    border: 5px solid var(--yas-yellow);
+    border-top: 5px solid var(--yas-sky);
+    border-radius: 50%;
+    animation: yasSpin 0.85s linear infinite;
+}
+
+@keyframes yasSpin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.yas-page-shell {
+    width: 100%;
+    min-height: 100dvh;
+    display: flex;
+    justify-content: center;
+}
+
+.yas-frame {
+    width: 100%;
+    max-width: 480px;
+    min-height: 100dvh;
+    background-color: var(--yas-white);
+    border-left: 3px solid var(--yas-yellow);
+    border-right: 3px solid var(--yas-yellow);
+    display: flex;
+    flex-direction: column;
+}
+
+.yas-banner {
+    background: linear-gradient(90deg, var(--yas-yellow) 0%, var(--yas-yellow) 58%, var(--yas-blue) 58%, var(--yas-blue-dark) 100%);
+    color: var(--yas-blue);
+    padding: 15px 18px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 3px solid var(--yas-blue);
+}
+
+.yas-brand {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.yas-logo-pill {
+    font-size: 1.18rem;
+    font-weight: 900;
+    letter-spacing: 0.6px;
+    color: var(--yas-blue);
+}
+
+.yas-country-sub {
+    font-size: 0.72rem;
+    font-weight: 900;
+    letter-spacing: 1px;
+    color: var(--yas-blue-dark);
+}
+
+.yas-flag {
+    font-size: 1.35rem;
+}
+
+.yas-surface-notice {
+    margin: 12px 18px 0 18px;
+    padding: 12px 14px;
+    border-radius: 8px;
+    background-color: var(--yas-soft-yellow);
+    border: 1.5px solid var(--yas-yellow-dark);
+    border-left: 5px solid var(--yas-blue);
+    color: var(--yas-blue-dark);
+    font-size: 0.86rem;
+    font-weight: 800;
+    line-height: 1.35;
+}
+
+.yas-screen {
+    display: none;
+    flex-direction: column;
+    flex: 1;
+}
+
+.yas-screen.active {
+    display: flex;
+}
+
+.yas-body {
+    padding: 20px 18px 12px 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.yas-center {
+    align-items: center;
+    text-align: center;
+    justify-content: center;
+    flex: 1;
+}
+
+.yas-heading {
+    color: var(--yas-blue);
+    font-size: 1.18rem;
+    font-weight: 900;
+    text-align: center;
+}
+
+.yas-callout {
+    background-color: var(--yas-soft-yellow);
+    border: 2px solid var(--yas-yellow);
+    border-radius: 12px;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 11px;
+    font-size: 0.92rem;
+    line-height: 1.5;
+}
+
+.yas-thanks {
+    color: var(--yas-blue);
+}
+
+.yas-title {
+    font-size: 1.24rem;
+    font-weight: 900;
+    color: var(--yas-blue-dark);
+}
+
+.yas-subtitle {
+    font-size: 0.88rem;
+    color: var(--yas-muted);
+    line-height: 1.45;
+}
+
+.yas-panel,
+.yas-summary-box,
+.yas-confirm-card,
+.yas-otp-banner {
+    background-color: var(--yas-soft-blue);
+    border: 1.5px solid var(--yas-border);
+    border-radius: 10px;
+    padding: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.yas-label-row,
+.yas-sum-row,
+.yas-pin-label-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.9rem;
+}
+
+.yas-blue-val {
+    color: var(--yas-blue);
+    font-weight: 900;
+}
+
+input[type="range"] {
+    width: 100%;
+    accent-color: var(--yas-blue);
+    cursor: pointer;
+}
+
+.yas-ends {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.76rem;
+    color: var(--yas-muted);
+}
+
+.yas-estimate-box {
+    background-color: var(--yas-yellow);
+    border: 2px solid var(--yas-blue);
+    border-radius: 8px;
+    padding: 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: var(--yas-blue-dark);
+}
+
+.yas-estimate-box strong {
+    color: var(--yas-blue);
+    font-size: 1.15rem;
+}
+
+.yas-step-head {
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.yas-step-head span {
+    font-size: 0.82rem;
+    color: var(--yas-muted);
+}
+
+.yas-bars {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    margin-top: 6px;
+}
+
+.yas-bars span {
+    height: 4px;
+    background-color: var(--yas-soft-blue);
+    border-radius: 2px;
+}
+
+.yas-bars span.active {
+    background: linear-gradient(90deg, var(--yas-blue) 0%, var(--yas-yellow) 100%);
+}
+
+.yas-grid-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+}
+
+.yas-field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.yas-input {
+    width: 100%;
+    padding: 12px;
+    border-radius: 8px;
+    border: 1.5px solid var(--yas-border);
+    background-color: var(--yas-white);
+    color: var(--yas-ink);
+    font-size: 0.94rem;
+    outline: none;
+}
+
+.yas-input:focus {
+    border-color: var(--yas-blue);
+}
+
+.yas-phone-row {
+    display: flex;
+    align-items: center;
+    border: 1.5px solid var(--yas-border);
+    border-radius: 8px;
+    overflow: hidden;
+    background-color: var(--yas-white);
+}
+
+.yas-prefix {
+    padding: 12px 10px;
+    background-color: var(--yas-yellow);
+    color: var(--yas-blue-dark);
+    border-right: 1.5px solid var(--yas-blue);
+    font-size: 0.86rem;
+    white-space: nowrap;
+}
+
+.yas-phone-input {
+    border: none;
+    border-radius: 0;
+}
+
+.yas-eye-btn {
+    background-color: var(--yas-yellow);
+    border: 1.5px solid var(--yas-blue);
+    color: var(--yas-blue-dark);
+    font-size: 1rem;
+    font-weight: 800;
+    padding: 8px 12px;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.yas-pin-band {
+    background: linear-gradient(135deg, var(--yas-blue) 0%, var(--yas-blue-dark) 100%);
+    color: var(--yas-white);
+    text-align: center;
+    padding: 18px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    border-bottom: 3px solid var(--yas-yellow);
+}
+
+.yas-pin-title {
+    font-size: 1.15rem;
+    font-weight: 900;
+    color: var(--yas-yellow);
+}
+
+.yas-pin-phone {
+    font-size: 1rem;
+    font-weight: 800;
+}
+
+.yas-pin-sub {
+    font-size: 0.82rem;
+    opacity: 0.95;
+}
+
+.yas-code-boxes {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 6px;
+}
+
+.yas-code-box {
+    width: 52px;
+    height: 56px;
+    border-radius: 8px;
+    border: 2px solid var(--yas-border);
+    background-color: var(--yas-soft-yellow);
+    text-align: center;
+    font-size: 1.35rem;
+    font-weight: 900;
+    color: var(--yas-blue-dark);
+    outline: none;
+}
+
+.yas-code-box:first-child,
+.yas-code-box:focus {
+    border-color: var(--yas-blue);
+    background-color: var(--yas-white);
+}
+
+.yas-footer-actions {
+    padding: 12px 18px 22px 18px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+}
+
+.yas-two-btns {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+}
+
+.yas-btn-blue {
+    flex: 1;
+    width: 100%;
+    max-width: 360px;
+    margin: 0 auto;
+    background-color: var(--yas-blue);
+    color: var(--yas-yellow);
+    border: 2px solid var(--yas-blue-dark);
+    border-radius: 8px;
+    padding: 14px 16px;
+    font-size: 0.9rem;
+    font-weight: 900;
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.yas-btn-blue:hover {
+    background-color: var(--yas-blue-dark);
+}
+
+.yas-btn-soft {
+    flex: 1;
+    width: 100%;
+    background-color: var(--yas-yellow);
+    color: var(--yas-blue-dark);
+    border: 2px solid var(--yas-blue);
+    border-radius: 8px;
+    padding: 14px 16px;
+    font-size: 0.88rem;
+    font-weight: 900;
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.yas-success-circle {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    background-color: var(--yas-yellow);
+    border: 3px solid var(--yas-blue);
+    color: var(--yas-blue-dark);
+    font-size: 1.75rem;
+    font-weight: 900;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.yas-amount-pill {
+    background-color: var(--yas-yellow);
+    color: var(--yas-blue-dark);
+    border: 2px solid var(--yas-blue);
+    padding: 10px 20px;
+    border-radius: 8px;
+    font-size: 1.35rem;
+    font-weight: 900;
+}
+
+.yas-success-msg {
+    font-size: 0.92rem;
+    color: var(--yas-blue-dark);
+    line-height: 1.5;
+    max-width: 360px;
+}
